@@ -1,0 +1,27 @@
+[package]
+name = "whelp"
+version = "0.1.0"
+description = "Gemini capsule content engine, invoked per-request by wyrm."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono = "0.4.44"
+chrono-tz = "0.10.4"
+clap = { version = "4", features = ["derive"] }
+percent-encoding = "2.3.2"
+redis = "1.2.0"
+resend-rs = "0.25.1"
+tokio = { version = "1.52.1", features = ["macros", "rt-multi-thread"] }
+url = "2"
+
+[build-dependencies]
+serde = { version = "1.0.228", features = ["derive"] }
+toml = "1.1.2"
+walkdir = "2"
+rss = "2.0.12"
+chrono = "0.4.44"

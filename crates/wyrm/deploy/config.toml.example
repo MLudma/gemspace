@@ -1,0 +1,8 @@
+bind_addr        = "0.0.0.0"
+port             = 1965
+hostname         = "i-am.love"
+cert_path        = "/etc/wyrm/cert.pem"
+key_path         = "/etc/wyrm/key.pem"
+cache_max_bytes  = 16777216
+log_level        = "info"
+whelp_path       = "/var/lib/wyrm/whelp"

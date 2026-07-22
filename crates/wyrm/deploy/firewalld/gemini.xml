@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>Gemini</short>
+  <description>Gemini protocol over TLS (gemini://). Port 1965/tcp.</description>
+  <port protocol="tcp" port="1965"/>
+</service>

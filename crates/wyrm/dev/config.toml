@@ -1,0 +1,8 @@
+bind_addr      = "127.0.0.1"
+port           = 1965
+hostname       = "localhost"
+whelp_path     = "./target/debug/whelp"
+cert_path      = "./dev/cert.pem"
+key_path       = "./dev/key.pem"
+cache_max_bytes = 16777216
+log_level      = "debug"

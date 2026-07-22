@@ -1,0 +1,1 @@
+restrict,command="/usr/share/doc/rsync/support/rrsync -wo /var/lib/wyrm" ssh-ed25519 AAAA…(REPLACE WITH WHELP PUBKEY)… whelp@hostname

@@ -1,0 +1,60 @@
+# ---- Rust ----
+/target
+**/*.rs.bk
+# Cargo.lock is intentionally committed (this workspace ships binaries).
+
+# ---- OS / editor junk ----
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# ---- Secrets / env ----
+.env
+.env.*
+*.pem
+*.key
+
+# ---- AI / agent tooling ----
+# Assistant instruction files
+CLAUDE.md
+AGENTS.md
+AGENT.md
+GEMINI.md
+.clinerules
+.cursorrules
+.windsurfrules
+.roomodes
+
+# Assistant / agent config dirs
+.claude/
+.cursor/
+.cursorignore
+.aider*
+.continue/
+.windsurf/
+.codeium/
+.gemini/
+.agent/
+.roo/
+.sourcegraph/
+.tabnine/
+.github/copilot-instructions.md
+
+# MCP
+.mcp.json
+mcp.json
+
+# Project agent-workflow meta
+.project/
+.guides/
+.guides
+
+# AI-authored guide (symlink into ~/.claude/guides)
+Writing Pages For Whelp.md
+
+# ---- Page content (private, not for sharing) ----
+crates/whelp/src/pages/
+pages/

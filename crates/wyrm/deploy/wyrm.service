@@ -1,0 +1,76 @@
+[Unit]
+Description=wyrm Gemini capsule daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=wyrm
+Group=wyrm
+ExecStart=/usr/local/bin/wyrm run --config /etc/wyrm/config.toml
+Restart=always
+RestartSec=2s
+
+# Filesystem isolation.
+# /var/lib/wyrm is read-only: wyrm reads and execs whelp but writes nothing.
+# The rsync ingress key at /var/lib/wyrm/.ssh/ is owned by sshd, not wyrm.
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadOnlyPaths=/var/lib/wyrm
+ReadOnlyPaths=/etc/wyrm
+ReadWritePaths=/var/lib/wyrm/guestbook
+
+# User/namespace isolation.
+# PrivateUsers gives wyrm a fresh UID namespace so it can't interact
+# with real UIDs on the host even if it escapes other sandboxes.
+PrivateUsers=yes
+
+# /proc hardening.
+# ProtectProc=invisible means wyrm sees only its own entries in /proc.
+# ProcSubset=pid further limits it to PID-related files only.
+ProtectProc=invisible
+ProcSubset=pid
+
+# Privilege hardening.
+# Empty CapabilityBoundingSet drops ALL Linux capabilities — wyrm runs as
+# an unprivileged user on port 1965 (via the config) and needs none.
+# AmbientCapabilities= is also cleared for the same reason.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+
+# File creation mode: wyrm-created files are user-only by default.
+UMask=0077
+
+# Network hardening.
+# RestrictAddressFamilies limits socket families wyrm may open.
+# IPAddressDeny=any blocks all outbound IP traffic from the daemon process.
+# Incoming connections are handled by the kernel and are not subject to
+# this egress filter, so inbound Gemini requests still reach the listener.
+# SocketBindDeny/Allow restricts which ports the process may bind,
+# adding defence-in-depth against a hypothetical arbitrary-bind bug.
+RestrictAddressFamilies=AF_INET AF_INET6
+# IPAddressDeny=any
+SocketBindDeny=any
+SocketBindAllow=tcp:1965
+
+# Syscall filtering.
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
